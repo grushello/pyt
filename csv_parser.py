@@ -2,9 +2,6 @@ import csv
 import json
 from datetime import datetime
 
-OUTPUT_DB = "db.json"
-OUTPUT_ERR = "errors.txt"
-
 def is_valid_flight_id(fid: str):
     return fid.isalnum() and 2 <= len(fid) <= 8
 
@@ -24,7 +21,7 @@ def is_positive_price(value: str):
         return False
 
 
-def parse_csv(input_file):
+def parse_csv(input_file, output_db="db.json", output_err="errors.txt"):
     valid_rows = []
     errors = []
 
@@ -111,11 +108,11 @@ def parse_csv(input_file):
                 })
 
     # db
-    with open(OUTPUT_DB, "w", encoding="utf-8") as db:
+    with open(output_db, "w", encoding="utf-8") as db:
         json.dump(valid_rows, db, indent=4)
 
     # errors
-    with open(OUTPUT_ERR, "w", encoding="utf-8") as ef:
+    with open(output_err, "w", encoding="utf-8") as ef:
         for line in errors:
             ef.write(line + "\n")
 
